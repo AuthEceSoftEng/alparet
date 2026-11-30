@@ -1,0 +1,40 @@
+Apache httpd-test;Test framework and utilities for the Apache HTTP Server;46
+XMLGraphicsCommons - Now in Jira;See <a href="https://issues.apache.org/jira/browse/XGC">https://issues.apache.org/jira/browse/XGC</a><br/>  Apache XML Graphics Commons is a library that consists of several reusable components used by Apache Batik and Apache FOP. Many of these components can easily be used separately outside the domains of SVG and XSL-FO. You will find components such as a PDF library, an RTF library, Graphics2D implementations that let you generate PDF & PostScript files, a simple XMP metadata framework and much more.;75
+Tomcat 4;A Servlet container implementing the Servlet Specification v2.3 and the Java Server Pages (JSP) Specification v1.2.;3375
+Fop - Now in Jira;See <a href="https://issues.apache.org/jira/browse/FOP">https://issues.apache.org/jira/browse/FOP</a><br/>  Fop is an xsl:fo formatter. It is a Java application that reads a formatting object tree and then turns it into a PDF document.;2170
+Lenya;Lenya was a Content Management System based on XML and XSLT. One of its core components is Apache Cocoon.    Lenya is now a retired project - see attic.apache.org for more info.;1449
+Tomcat 7;A Servlet container implementing the Servlet Specification v3.0 and the JavaServer Pages (JSP) Specification v2.2.;1630
+Taglibs;A collection of JavaServer Pages (JSP) custom tag libraries  useful in building web applications;767
+Apache httpd-1.3;Apache HTTP Server Version 1.3;898
+Tomcat 11;A Servlet container implementing Jakarta Servlet 6.1, Jakarta Server Pages (JSP) 4.0, the Jakarta Expression Language (EL) 6.0, Jakarta WebSocket TBD, and Jakarta Authentication TBD.;98
+XmlCommons - Now in JIRA;See <a href="https://issues.apache.org/jira/projects/XMLCOMMONS">https://issues.apache.org/jira/projects/XMLCOMMONS</a><br/>  xml-commons module - common interfaces for XML processing, used by Xalan, Xerces, Crimson...;83
+Log4j - Now in Jira;See <a href="https://issues.apache.org/jira/browse/LOG4J2">https://issues.apache.org/jira/browse/LOG4J2</a><br/>  A reliable, fast and extensible logging library for Java.;1387
+APR;Apache Portable Runtime.;897
+Regexp;[INACTIVE, NO LONGER IN USE]   100% Pure Java Regular Expression package.;102
+Apache httpd-2;Apache HTTP Server Version 2;9226
+Rivet;[INACTIVE, NO LONGER IN USE]   Apache Rivet is a system for creating dynamic web content via the Tcl programming language integrated with the Apache Web Server.;67
+WebSH;INACTIVE webshell is a rapid development environment for building powerful, fast, and reliable web applications. webshell is versatile and handles everything from HTML generation to data-base driven one-to-one page customization.  Websh is based on Tcl.;56
+Ant;Ant is a Java based build tool.;6299
+JMeter - Now in Github;See <a href="https://github.com/apache/jmeter/issues">https://github.com/apache/jmeter/issues</a><br>  The Apache JMeter™ application is open source software, a 100% pure Java application designed to load test functional behavior and measure performance. It was originally designed for testing Web Applications but has since expanded to other test functions.;4967
+BCEL - Now in Jira;See <a href="http://issues.apache.org/jira/browse/BCEL">http://issues.apache.org/jira/browse/BCEL</a><br>  The Byte Code Engineering Library is intended to give users a convenient possibility to analyze, create, and manipulate Java class files;167
+POI;The POI project consists of complete ports of popular productivity office suite file formats.;5332
+Batik - Now in Jira;See <a href="https://issues.apache.org/jira/browse/BATIK">https://issues.apache.org/jira/browse/BATIK</a><br/>  A Java based toolkit for generating, manipulating and viewing  SVG (Scalable Vector Graphics) content. SVG is an XML grammar  for 2D graphics.;1029
+Tomcat 9;A Servlet container implementing the Servlet Specification v4.0, the JavaServer Pages (JSP) Specification v2.3, the Expression Language (EL) Specification v3.0, the WebSocket Specification v1.1, and the Java Authentication Service Provider Interface for Containers (JASPIC) Specification v1.1.;946
+XalanJ1;Unsupported previous version of XalanJ, now replaced by XalanJ2.  Bugzilla for XalanJ1 is only provided for existing users to share information, we do not plan to address issues in XalanJ1.;13
+Tomcat 6;A Servlet container implementing the Servlet Specification v2.5 and the JavaServer Pages (JSP) Specification v2.1.;1374
+ORO;[INACTIVE, NO LONGER IN USE]   Set of text-processing Java classes that provide Perl5  compatible regular expressions, AWK-like regular  expressions, glob expressions, and utility classes for  performing substitutions, splits, filtering filenames, etc.;61
+Tomcat 10;A Servlet container implementing Jakarta Servlet 6.0, Jakarta Server Pages (JSP) 3.1, the Jakarta Expression Language (EL) 5.0, Jakarta WebSocket 2.1, and Jakarta Authentication 3.0.;234
+Security - Now in JIRA;See <a href="https://issues.apache.org/jira/browse/SANTUARIO">https://issues.apache.org/jira/browse/SANTUARIO</a><br/>  Santuario (previously XML Security Project);252
+Watchdog;Compatibility tests that check a servlet/JSP container  implementation of the corresponding specifications;42
+Test;For testing only, goes nowhere...;1
+Tomcat 8;A Servlet container implementing the Servlet Specification v3.1, the JavaServer Pages (JSP) Specification v2.3, the Expression Language (EL) Specification v3.0, the WebSocket specification v1.1, and the Java Authentication Service Provider Interface for Containers (JASPIC) Specification v1.1.;1283
+Crimson;[INACTIVE, NO LONGER IN USE] XML Parser originally from Sun.;18
+Tomcat Native;Provides an APR based native HTTP and AJP connectors for Tomcat;202
+Tomcat Connectors;Provides integration between Apache Tomcat and a range of web servers;814
+Xindice;[INACTIVE, NO LONGER IN USE]   Native XML database;163
+Tomcat 5;A Servlet container implementing the Servlet Specification v2.4 and the Java Server Pages (JSP) Specification v2.0.;3114
+Ripple;[INACTIVE, NO LONGER IN USE]   Ripple is going to be (in some circles already is) the goto emulator for rapid development of mobile web applications. This will be accomplished by quickly keeping up with the mobile web platforms as they arise (Cordova, Tizen, WAC, WebWorks, etc).;13
+Slide;[INACTIVE, NO LONGER IN USE]   WebDAV aware content management system;432
+Tomcat 3;A Servlet container implementing the Servlet Specification v2.2 and the Java Server Pages (JSP) Specification v1.1.;1130
+Xerces-J;[INACTIVE, NO LONGER IN USE]   Xerces Java 1. The Java version of the ASF XML Parser.;426
+Tomcat Modules;Additional modules for Apache Tomcat. Modules may be for a specific Tomcat version or may work with several. See each module's documentation for details.;208
