@@ -1,0 +1,59 @@
+---
+---
+$black: #202020;
+$white: #ecf0f1;
+$blue: #1e8bc3;
+$header: #4485c1;
+$tablet: 800px;
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
+  color: $black;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  line-height: 1.55;
+}
+
+h1 { font-size: 1.9rem; line-height: 1.25; }
+h2 { font-size: 1.45rem; margin: 1.6rem 0 0.4rem; }
+h3 { font-size: 1.15rem; margin: 1.2rem 0 0.3rem; }
+p, li { font-size: 1.05rem; }
+p { margin: 0.8em 0; }
+a { color: $blue; }
+a:hover { color: #146597; }
+ul, ol { padding-left: 2rem; margin: 0.6em 0; }
+li { padding: 2px 0; }
+img { max-width: 100%; display: block; margin: 0 auto; }
+code { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 0.92em; background: #f2f4f6; padding: 0 3px; }
+pre { background: #f2f4f6; border: 1px solid #d8dde2; padding: 0.8rem 1rem; overflow-x: auto; margin: 0.8em 0; }
+pre code { background: none; padding: 0; font-size: 0.88rem; }
+
+table { border-collapse: collapse; display: block; overflow-x: auto; margin: 1em 0; max-width: 100%; }
+th, td { border: 1px solid #b9c0c7; padding: 0.4rem 0.8rem; text-align: left; font-size: 0.98rem; }
+th { background: #eaf1f7; }
+
+.header { background: $header; padding: 1.2rem 1.5rem; text-align: center; }
+.header a { text-decoration: none; }
+.site-title a { color: $white; font-weight: 400; font-size: 2rem; }
+.site-subtitle { color: $white; margin: 0.2em 0 0.8em; font-size: 1rem; }
+.menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.4rem; }
+.menu a { color: $white; font-size: 1.1rem; }
+.menu a:hover { color: $black; }
+.bt-menu { display: none; color: $white; font-size: 1.8rem; background: none; border: 0; cursor: pointer; }
+
+.page-content { flex: 1; width: 100%; max-width: 1000px; margin: 0 auto; padding: 1.8rem 1.5rem 2.5rem; }
+.welcome-title { font-size: 1.2rem; }
+.footer { border-top: 1px solid #c9d0d6; padding: 1rem 1.5rem; text-align: center; }
+.footer p { font-size: 0.9rem; margin: 0; }
+.note { border-left: 4px solid $blue; padding: 0.2rem 0 0.2rem 0.9rem; background: #f6fafd; }
+
+@media screen and (max-width: $tablet) {
+  .bt-menu { display: block; margin: 0 auto; }
+  .menu { display: none; flex-direction: column; gap: 0; }
+  .menu.open { display: flex; }
+  .menu a { padding: 0.6rem; border-bottom: 1px solid $white; }
+  .page-content { padding: 1.2rem 1rem 2rem; }
+}

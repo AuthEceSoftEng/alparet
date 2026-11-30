@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 612" width="100%" role="img" aria-labelledby="t d" font-family="Segoe UI, Open Sans, Arial, sans-serif">
+<title id="t">The layers of the ALPARET dataset</title>
+<desc id="d">Extract, links, core and raw databases, with the collections of each layer and what refers to what.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5560"/></marker></defs>
+<rect x="8" y="24" width="944" height="72" rx="10" fill="#fdf3d8" stroke="#b9c0c7"/>
+<text x="22" y="44" font-size="15" font-weight="700" fill="#33404c">Extract</text>
+<rect x="8" y="116" width="944" height="110" rx="10" fill="#e3f1e3" stroke="#b9c0c7"/>
+<text x="22" y="136" font-size="15" font-weight="700" fill="#33404c">Links</text>
+<rect x="8" y="246" width="944" height="132" rx="10" fill="#e4eefa" stroke="#b9c0c7"/>
+<text x="22" y="266" font-size="15" font-weight="700" fill="#33404c">Core</text>
+<rect x="8" y="398" width="944" height="174" rx="10" fill="#f0e8f4" stroke="#b9c0c7"/>
+<text x="22" y="418" font-size="15" font-weight="700" fill="#33404c">Raw databases</text>
+<line x1="105" y1="196" x2="105" y2="286" stroke="#4a5560" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="285" y1="196" x2="263" y2="286" stroke="#4a5560" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="465" y1="196" x2="465" y2="286" stroke="#4a5560" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="465" y1="196" x2="315" y2="286" stroke="#4a5560" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="645" y1="196" x2="645" y2="286" stroke="#4a5560" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="825" y1="196" x2="825" y2="286" stroke="#4a5560" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="285" y1="338" x2="150" y2="474" stroke="#4a5560" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<line x1="285" y1="338" x2="360" y2="474" stroke="#4a5560" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<line x1="285" y1="338" x2="610" y2="474" stroke="#4a5560" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<line x1="465" y1="338" x2="570" y2="474" stroke="#4a5560" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<line x1="701" y1="500" x2="649" y2="500" stroke="#4a5560" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<rect x="386" y="34" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="465" y="56" font-size="13.5" text-anchor="middle" fill="#202020">projectSummary</text>
+<text x="465" y="74" font-size="13.5" text-anchor="middle" fill="#202020">one document per project</text>
+<rect x="26" y="144" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="105" y="175" font-size="13.5" text-anchor="middle" fill="#202020">linksTrackerProject</text>
+<rect x="206" y="144" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="285" y="166" font-size="13.5" text-anchor="middle" fill="#202020">linksIssueIssue</text>
+<text x="285" y="184" font-size="13.5" text-anchor="middle" fill="#202020">linksPullIssue</text>
+<rect x="386" y="144" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="465" y="166" font-size="13.5" text-anchor="middle" fill="#202020">linksCommitIssue</text>
+<text x="465" y="184" font-size="13.5" text-anchor="middle" fill="#202020">linksCommitPull</text>
+<rect x="566" y="144" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="645" y="166" font-size="13.5" text-anchor="middle" fill="#202020">linksIssueRelease</text>
+<text x="645" y="184" font-size="13.5" text-anchor="middle" fill="#202020">linksPullRelease</text>
+<rect x="746" y="144" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="825" y="175" font-size="13.5" text-anchor="middle" fill="#202020">linksAccountIdentity</text>
+<rect x="26" y="286" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="105" y="308" font-size="13.5" text-anchor="middle" fill="#202020">Apache layer</text>
+<text x="105" y="326" font-size="13.5" text-anchor="middle" fill="#202020">apacheProjects, ...</text>
+<rect x="206" y="286" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="285" y="308" font-size="13.5" text-anchor="middle" fill="#202020">issues</text>
+<text x="285" y="326" font-size="13.5" text-anchor="middle" fill="#202020">pulls</text>
+<rect x="386" y="286" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="465" y="317" font-size="13.5" text-anchor="middle" fill="#202020">commits</text>
+<rect x="566" y="286" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="645" y="317" font-size="13.5" text-anchor="middle" fill="#202020">releases</text>
+<rect x="746" y="286" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="825" y="317" font-size="13.5" text-anchor="middle" fill="#202020">identities</text>
+<rect x="71" y="474" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="150" y="505" font-size="13.5" text-anchor="middle" fill="#202020">alparet-jira</text>
+<rect x="281" y="474" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="360" y="505" font-size="13.5" text-anchor="middle" fill="#202020">alparet-bugzilla</text>
+<rect x="491" y="474" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="570" y="505" font-size="13.5" text-anchor="middle" fill="#202020">alparet-github</text>
+<rect x="701" y="474" width="158" height="52" rx="6" fill="#ffffff" stroke="#4a5560" stroke-width="1.4"/>
+<text x="780" y="505" font-size="13.5" text-anchor="middle" fill="#202020">alparet-git</text>
+<text x="480" y="606" font-size="12.5" text-anchor="middle" fill="#4a5560">Solid arrows: refers to, inside the main database alparet. Dashed arrows: points into the raw databases (the keys are in SCHEMA.md).</text>
+</svg>

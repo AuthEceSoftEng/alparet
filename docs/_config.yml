@@ -1,0 +1,11 @@
+title: ALPARET
+description: Apache Linked Project Artifacts for Repository Evolution Tracking
+# GitHub Pages project site: https://authecesofteng.github.io/alparet/
+url: "https://authecesofteng.github.io"
+baseurl: "/alparet"
+repo: "https://github.com/AuthEceSoftEng/alparet"
+
+exclude:
+  - README.md
+sass:
+  style: compressed

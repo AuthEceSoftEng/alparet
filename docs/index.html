@@ -1,0 +1,51 @@
+---
+layout: default
+---
+<p class="welcome-title">This is the webpage of <b>ALPARET</b>, a dataset about the evolution of Apache Software Foundation projects. It links
+three sources, <b>GitHub</b>, the ASF <b>Jira</b> and the ASF <b>Bugzilla</b>, to the Apache projects and to each other, and resolves the people across
+the systems they appear in.</p>
+
+<p>Software teams record their work in several systems, and the Apache projects have moved between Bugzilla, Jira and GitHub over the years. ALPARET puts
+the issues, bugs, pull requests, commits, releases and people of these systems in one MongoDB dataset: the commits are linked to the issues and pull requests they refer to,
+the issues of the three trackers are normalized into one collection, the releases of the different sources are put together, and the accounts of a person are joined
+by explicit rules. The source code of the projects can be reached through the commit history; the git repositories themselves are not included.</p>
+
+<h2>What it contains</h2>
+<table>
+  <tr><th>Source or part</th><th>Contents</th></tr>
+  <tr><td>Jira</td><td>the Jira projects with their issues, comments, change history, worklogs and users</td></tr>
+  <tr><td>Bugzilla</td><td>the Bugzilla products with their bugs, comments, history and users</td></tr>
+  <tr><td>GitHub</td><td>every public repository of the <code>apache</code> organization: issues, pull requests with reviews and comments, project boards, tags, and commits with their messages and files</td></tr>
+  <tr><td>Commits</td><td>the commits of the default branches, with the patches of most of them</td></tr>
+  <tr><td>Links</td><td>links from commits to issues, bugs and pull requests; between issues and from pull requests to issues; from issues and pull requests to releases</td></tr>
+  <tr><td>People</td><td>persons resolved from their accounts in five systems (Apache id, Jira, Bugzilla, GitHub, git author email)</td></tr>
+  <tr><td>Projects</td><td>the Apache projects with at least one tracker or repository, with the foundation's own metadata (committees, podlings, rosters, releases, activity)</td></tr>
+</table>
+
+<p>Every link says where it comes from: <code>recorded</code> when the source system itself states it (for example GitHub's own record that a commit closes an issue),
+<code>extracted</code> when it was derived by a rule, and the <code>method</code> names that rule. A link exists or it does not: there is no score.</p>
+
+<h2>Databases and layers</h2>
+<p>ALPARET is organized in layers. The <b>raw</b> databases keep what the sources returned. The main database <code>alparet</code> holds the foundation's project
+metadata, a thin <b>core</b> that normalizes the three sources, the <b>links</b> between things, and an <b>extract</b> to start from. Every layer can be installed on its own.</p>
+<table>
+  <tr><th>Database</th><th>Contents</th></tr>
+  <tr><td><code>alparet</code></td><td>the Apache projects, repositories, people, releases and activity (<code>apache*</code>); the core: <code>issues</code>, <code>pulls</code>, <code>commits</code>, <code>identities</code>, <code>releases</code>; the links (<code>links*</code>); <code>projectSummary</code></td></tr>
+  <tr><td><code>alparet-jira</code></td><td>the Jira projects, issues, comments, events, worklogs and users, as the Jira API returned them</td></tr>
+  <tr><td><code>alparet-bugzilla</code></td><td>the Bugzilla bugs, comments, history and users</td></tr>
+  <tr><td><code>alparet-github</code></td><td>issues, pull requests, reviews, comments, events, project boards, tags, and the commits of the default branches with their messages and files</td></tr>
+  <tr><td><code>alparet-git</code></td><td>the patches of the commits (a default policy leaves out web-site repositories and generated files)</td></tr>
+</table>
+<img src="{{ '/assets/img/schema.svg' | relative_url }}" alt="The layers of the dataset: extract, links, core and the raw databases, with the collections of each layer and what refers to what">
+
+<h2>Where to go next</h2>
+<ul>
+  <li><a href="{{ '/datasetreleases' | relative_url }}">Dataset Releases</a>: where to download the data.</li>
+  <li><a href="{{ '/developerresources' | relative_url }}">Developer Resources</a>: how to load the data, where to start, six example queries.</li>
+  <li><a target="_blank" href="{{ site.repo }}/blob/main/SCHEMA.md">SCHEMA.md</a>: every database, collection and field, and the rule of every link method.</li>
+  <li><a target="_blank" href="{{ site.repo }}">The repository</a>: the scripts that build the dataset (<a target="_blank" href="{{ site.repo }}/blob/main/README.md">README</a>).</li>
+  <li><a href="{{ '/publications' | relative_url }}">Publications</a> and <a href="{{ '/howtocite' | relative_url }}">How to Cite</a>.</li>
+</ul>
+
+<p>The dataset has been developed by Themistoklis Diamantopoulos and Andreas Symeonidis of the Electrical and Computer Engineering Department of the
+Aristotle University of Thessaloniki.</p>
