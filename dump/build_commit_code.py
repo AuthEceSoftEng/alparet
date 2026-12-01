@@ -20,7 +20,7 @@ Usage:
     python build_commit_code.py --clones DIR [--clone] [--project zookeeper ...] [--repo apache_zookeeper ...] [--skip-repo apache_camel-karavan ...] [--source-only | --all]
                                 [--prefix test-] [--database NAME] [--code-database NAME] [--uri mongodb://localhost:27017/] [--max-file-kb 100] [--max-commit-mb 4] [--refresh]
 
-Example (a project that was imported with import_projects.py):
+Example (a project in databases that were restored from the archives of the deposit):
     python build_commit_code.py --clones clones --clone --project zookeeper
     mongosh --eval 'db.getSiblingDB("alparet-git").commitCode.findOne({ repo_name: "apache_zookeeper" }, { patch: 1 })'
 """
@@ -143,7 +143,7 @@ def main():
 	a.add_argument("--source-only", action="store_true", help="only the diffs of source code and documentation files")
 	a.add_argument("--all", action="store_true", help="everything: web site repos, generated files, no cut per file")
 	a.add_argument("--uri", default="mongodb://localhost:27017/")
-	a.add_argument("--prefix", default="", help="prefix of the database names used by import_projects.py")
+	a.add_argument("--prefix", default="", help="prefix of the database names, if they were restored under another name")
 	a.add_argument("--database", help="name of the main database with the commits (default: <prefix>alparet)")
 	a.add_argument("--code-database", help="name of the database that receives commitCode (default: <prefix>alparet-git)")
 	a.add_argument("--max-file-kb", type=int, default=100, help="longest diff kept per file (default 100 KB)")
@@ -159,7 +159,7 @@ def main():
 	out = client[args.code_database or args.prefix + "alparet-git"]
 	source = "commits" if main_db["commits"].estimated_document_count() else "gitCommits"  # the thin commits of the main database (older builds: gitCommits)
 	if not main_db[source].estimated_document_count():
-		sys.exit("The collection commits is empty: load the packages with import_projects.py first.")
+		sys.exit("The collection commits is empty: restore the archives of the deposit first (mongorestore).")
 	query = {}
 	if args.project:
 		query["project"] = {"$in": args.project}

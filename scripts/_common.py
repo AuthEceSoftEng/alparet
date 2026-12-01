@@ -19,7 +19,6 @@ def setting(name, default=""):
 
 
 DEFAULT_CODE_FOLDER = os.path.join(WORKSPACE, "alparet-dataset", "alparet-github-code")  # the git clones of step 1 (ALPARET_CODE_FOLDER)
-DEFAULT_RELEASE_FOLDER = os.path.join(WORKSPACE, "alparet-dataset", "release")  # the exported packages (ALPARET_RELEASE_FOLDER)
 
 
 def main_database():

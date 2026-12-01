@@ -1,5 +1,5 @@
 """
-Pseudonymization of the exported dump (used by export_project.py; the databases themselves are never changed).
+Pseudonymization of the published copy of the databases (used by make_public_copy.py; the databases themselves are never changed).
 
 Every person (an identity of the collection identities) gets one username: the Apache id, else the GitHub login, else the Jira username (a handle without spaces or "@"),
 else a generated name "user-" plus 8 hexadecimal characters of a keyed hash (HMAC-SHA256) of the person's lowest email. Names and emails of persons are then replaced by that username:
@@ -15,7 +15,7 @@ else a generated name "user-" plus 8 hexadecimal characters of a keyed hash (HMA
 Logins and usernames that are handles stay as they are. Role and list addresses (dev@..., noreply@...), the accounts of bots and the patches are left untouched; names inside free text stay.
 
 The key and the mapping are kept together in the folder private/ of the repository (it is in .gitignore and never goes into a dump): private/pseudonym.key (created on first use) and
-private/pseudonyms.csv (person, email and account, as type;key;value). The mapping is read back on later exports, so the usernames stay the same when the databases change.
+private/pseudonyms.csv (person, email and account, as type;key;value). The mapping is read back on later copies, so the usernames stay the same when the databases change.
 """
 import csv
 import hashlib

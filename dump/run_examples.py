@@ -1,5 +1,5 @@
 """
-Runs example queries on the ALPARET databases made by import_projects.py and prints the results: the start-here summary of a project and one example for
+Runs example queries on the ALPARET databases (restored from the archives of the deposit) and prints the results: the start-here summary of a project and one example for
 each of six kinds of questions (see the website, Developer Resources): the effect of moving to GitHub Issues (A2), how many commits reference an issue (B1), people across trackers and
 projects (C2), work done by bots (C3), projects at risk (D3) and issue lifecycles across trackers (E1), followed by examples on links between issues or pull requests and releases (G1, G2, H1, H2) and on the files, change sizes and tags of the project's commits (F1 to F6; the files are nested in the commits of alparet-github). Only pymongo is needed. With a small set of projects some
 results are empty or small; the queries are the ones of the website.
@@ -41,7 +41,7 @@ def main():
 	args = p.parse_args()
 	A = pymongo.MongoClient(args.uri)[args.prefix + "alparet"]
 	if not A["projectSummary"].estimated_document_count():
-		raise SystemExit("The database %salparet is empty: run import_projects.py first." % args.prefix)
+		raise SystemExit("The database %salparet is empty: restore the archives of the deposit first (mongorestore)." % args.prefix)
 	projects = [d["_id"] for d in A["projectSummary"].find({}, {"_id": 1})]
 	print("projects in the databases:", ", ".join(sorted(projects)))
 	project = args.project or (list(A["issues"].aggregate([{"$group": {"_id": "$project", "n": {"$sum": 1}}}, {"$sort": {"n": -1}}, {"$limit": 1}])) or [{"_id": projects[0]}])[0]["_id"]
