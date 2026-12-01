@@ -21,7 +21,7 @@ mongorestore --gzip --archive=alparet-git.archive.gz      # the patches: the lar
 - An archive restores its database with the indexes, so the larger ones take a while. `--uri mongodb://host:port` selects another MongoDB server; `--nsFrom 'alparet.*' --nsTo 'test-alparet.*'` restores a database under another name.
 - The archives are `alparet` (the Apache metadata, the core, link and summary collections), `alparet-jira`, `alparet-bugzilla`, `alparet-github` (the raw GitHub data of the repos, with the commits' messages and files, and the tags) and `alparet-git` (the patches of the commits). The patches are by far the largest part.
 - Check that it works: `mongosh --quiet --eval 'db.getSiblingDB("alparet").projectSummary.countDocuments({})'`.
-- The data is licensed CC BY 4.0. In the data, people are identified by one username (a login where there is one, else a generated name): names and emails of persons are replaced by it and profile details are removed; the README of the record says exactly what was changed.
+- The data is licensed CC BY 4.0. In the data, people are identified by one username (a login where there is one, else a generated name): names and emails of persons are replaced by it and profile details are removed; [Dataset Releases](datasetreleases) says exactly what was changed.
   The git repositories themselves (the clones) are not included: section 5 shows how to get them.
 
 **Which databases to load.** Restore any of them: each one is a source on its own, and you can restore the others later.
