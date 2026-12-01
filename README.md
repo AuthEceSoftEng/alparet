@@ -10,7 +10,7 @@ to the Apache projects and to each other, and resolves people across the systems
 |---|---|
 | `SCHEMA.md` | the databases, collections, fields, keys and link rules |
 | `scripts/` | the pipeline, one folder per step (`s0` to `s6`), plus `link_origin.py` (the origin of every link method), `project_matching.py` (the rules that assign trackers to projects) and `_common.py` (settings) |
-| `dump/` | the export of the data into the files of the deposit: `export_project.py`, `pseudonymize.py`, `make_bundle.py`; the importer and the example queries for the people who load it (`import_projects.py`, `run_examples.py`); the patch builder (`build_commit_code.py`) |
+| `dump/` | the publication of the data: `make_public_copy.py` and `pseudonymize.py` (a copy of the databases without names and emails of persons), `deposit_README.md` (the README of the deposit); the example queries (`run_examples.py`) and the patch builder (`build_commit_code.py`) |
 | `data/` | the lists of repos, Jira projects and Bugzilla products that the scripts read, and the web-site repos whose patches are left out |
 | `docs/` | the website (Jekyll, served by GitHub Pages) |
 
@@ -52,8 +52,10 @@ The downloaders are resumable (`lastcrawled`, `lastcrawlcomplete`; run one insta
 (without `--refresh` it skips repos that were built before); then `s4a` to `s6a`.
 
 ## The dump
-`dump/export_project.py` takes finished projects out of the databases as self-contained per-project packages, replacing the names and emails of persons by one username per person (`pseudonymize.py`); `dump/make_bundle.py` assembles the deposit: one zip per database with all the projects in it,
-a README, `projects.csv` and the checksums; `dump/import_projects.py` loads the zips into MongoDB and `dump/run_examples.py` runs example queries on them. The top of each script says what it does and how to call it.
+The databases keep what the sources returned, with the names and emails of persons. What is published is a copy: `python dump/make_public_copy.py` copies every database into a second MongoDB server (another port; the databases it reads are never changed), passing each document through
+`pseudonymize.py`, which replaces the names and emails of persons by one username per person (the rules are at the top of that file; the secret key and the mapping are in `private/`, which is not committed). Then one archive per database is written with the standard tool,
+for example `mongodump --uri mongodb://localhost:27018 --db alparet-jira --archive=alparet-jira.archive.gz --gzip`, and users restore it with `mongorestore --gzip --archive=alparet-jira.archive.gz`. `dump/deposit_README.md` is the README of the deposit;
+`dump/run_examples.py` runs example queries on restored databases (`--prefix` for databases restored under another name).
 
 ## Citation and license
 How to cite: see the website. The data is released under CC BY 4.0; each downloader project has its own `LICENSE.md`.
