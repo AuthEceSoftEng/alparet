@@ -62,7 +62,7 @@ def clone(folder, repo):
 
 
 def website_repos():
-	# next to this script in a bundle (tools/), else in data/ of the repository
+	# next to this script in the deposit, else in data/ of the repository
 	paths = [os.path.join(HERE, "websiterepos.txt"), os.path.join(os.path.dirname(HERE), "data", "websiterepos.txt")]
 	path = next((p for p in paths if os.path.exists(p)), None)
 	if path is None:

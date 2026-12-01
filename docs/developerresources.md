@@ -2,7 +2,7 @@
 layout: page
 title: Developer Resources
 ---
-How to install the data, where to start, and six worked examples. The queries are written for `mongosh`; the equivalent `pymongo` aggregations are in `tools/run_examples.py` of the deposit.
+How to install the data, where to start, and six worked examples. The queries are written for `mongosh`; the equivalent `pymongo` aggregations are in `run_examples.py` of the deposit.
 
 {% raw %}
 ## 1. Install
@@ -11,10 +11,10 @@ The data comes as five zips (download them from [Dataset Releases](datasetreleas
 and `projects.csv`, the list of the projects. The zips do not overlap, so you download and load only the databases you need, all projects or only some of them (the table below says what each database is for). You need a running MongoDB (7 recommended, 6 works), Python 3.9+ with `pip install pymongo` (and optionally `pandas`), and `git` only if you want the code.
 
 ```
-python tools/import_projects.py packages                                          # creates the databases and loads every zip in the folder
-python tools/import_projects.py packages/alparet-git.zip                          # later: adds one more zip (another database) to the same databases
-python tools/import_projects.py packages/alparet.zip --projects zookeeper kafka   # only some projects of a zip
-python tools/run_examples.py --project zookeeper                                  # checks the installation and runs the examples below
+python import_projects.py .                                     # creates the databases and loads every zip in the folder
+python import_projects.py alparet-git.zip                       # later: adds one more zip (another database) to the same databases
+python import_projects.py alparet.zip --projects zookeeper kafka   # only some projects of a zip
+python run_examples.py --project zookeeper                      # checks the installation and runs the examples below
 ```
 
 - The importer verifies the checksum of every file, loads the collections, merges the few collections that projects share (users, people, identities, boards) and creates the indexes.
@@ -24,7 +24,7 @@ python tools/run_examples.py --project zookeeper                                
   and the tags) and `alparet-git` (the patches of the commits). The patches are by far the largest part. The importer unpacks one project at a time, so it needs no extra disk for a big zip.
 - Check that it works: `mongosh --quiet --eval 'db.getSiblingDB("alparet").projectSummary.countDocuments({})'`.
 - The data is licensed CC BY 4.0. The git repositories themselves (the clones) are not included: section 5 shows how to get them.
-- `--projects` loads only some projects and `--databases` only some of the databases of the zips you have (`python tools/import_projects.py packages --databases alparet github`); load a zip later (or run with `--databases git`) to add the others for the same projects.
+- `--projects` loads only some projects and `--databases` only some of the databases of the zips you have (`python import_projects.py . --databases alparet github`); load a zip later (or run with `--databases git`) to add the others for the same projects.
 
 **Which databases to load.** Load any of them: each one is a source on its own, and a later run of the importer can add the others for the same projects.
 
@@ -204,7 +204,7 @@ G.commits.find({ _id: { $in: ids } }, { message: 1, "files.path": 1 })
 ```
 
 **The patches in `alparet-git`.** One document per commit, with the same `_id` as the commits: `repo_name`, `sha`, `patch` (the unified diff, empty for merges), `patch_bytes` (its size before filtering), `omitted_files` and `truncated`.
-They were built with a default policy that keeps the collection to a manageable size: the repositories of web sites (`tools/websiterepos.txt`: generated pages) are left out, so are the diffs of generated, minified, lock and vendored files (a one-line note
+They were built with a default policy that keeps the collection to a manageable size: the repositories of web sites (`websiterepos.txt` of the deposit: generated pages) are left out, so are the diffs of generated, minified, lock and vendored files (a one-line note
 in the patch says so), and the diff of a file is cut at 100 KB and of a commit at 4 MB.
 ```js
 // alparet-git.commitCode
@@ -222,10 +222,10 @@ git -C zookeeper show <sha>:<path>          # a file as it was after that commit
 git -C zookeeper log -p --follow -- <path>  # the history of a file with its patches
 ```
 (The same commit hash identifies the commit in the Software Heritage archive: `swh:1:rev:<sha>`. If a repository was rewritten or removed on GitHub after the snapshot, some hashes may no longer exist there.)
-`tools/build_commit_code.py` builds the collection `commitCode` from clones that you make yourself, for example with another policy (`--source-only` keeps only source code and documentation, `--all` everything including the web site repos and no cut per file) or for projects you added:
+`build_commit_code.py` of the deposit builds the collection `commitCode` from clones that you make yourself, for example with another policy (`--source-only` keeps only source code and documentation, `--all` everything including the web site repos and no cut per file) or for projects you added:
 ```
-python tools/build_commit_code.py --clones clones --clone --project zookeeper --source-only   # clones what is missing into ./clones, then builds alparet-git.commitCode
-python tools/build_commit_code.py --clones /data/my-clones --repo apache_zookeeper --all      # uses clones you already have (<owner>_<repo>, <owner>_<repo>/sourcecode or <owner>_<repo>.git)
+python build_commit_code.py --clones clones --clone --project zookeeper --source-only   # clones what is missing into ./clones, then builds alparet-git.commitCode
+python build_commit_code.py --clones /data/my-clones --repo apache_zookeeper --all      # uses clones you already have (<owner>_<repo>, <owner>_<repo>/sourcecode or <owner>_<repo>.git)
 ```
 The patches are by far the largest part of the data.
 With `--all`, the repositories of generated web sites make the collection much larger.

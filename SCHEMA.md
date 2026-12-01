@@ -269,7 +269,7 @@ GitHub Projects (v2) boards of the `apache` organization. A board item that is a
 
 # 4b. `alparet-git` (patches)
 
-The patch (unified diff) of every commit, in a database of its own because it is large. Web-site repos and generated files are left out by default; `tools/build_commit_code.py` builds the collection from your own clones with another policy.
+The patch (unified diff) of every commit, in a database of its own because it is large. Web-site repos and generated files are left out by default; `build_commit_code.py` of the deposit builds the collection from your own clones with another policy.
 
 | Collection | `_id` | Fields |
 |---|---|---|
