@@ -31,7 +31,7 @@ KEY_FILE = os.path.join(PRIVATE, "pseudonym.key")
 MAP_FILE = os.path.join(PRIVATE, "pseudonyms.csv")
 
 SYSTEMS = ("apache", "jira", "bugzilla", "github", "git")
-EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+")
+EMAIL = re.compile(r"(?<![A-Za-z0-9._%+\-])[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+")  # starts only at the start of a run of such characters: linear on a long text without emails
 WHOLE = re.compile(r"^(?:(apache|jira|bugzilla|github|git):)?(" + EMAIL.pattern + r")$")
 SPACE = re.compile(r"\s")
 WORDS = re.compile(r"[^\W\d_]+(?:['\u2019.-][^\W\d_]+)*", re.U)
