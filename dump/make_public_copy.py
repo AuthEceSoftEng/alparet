@@ -19,6 +19,7 @@ import sys
 import time
 
 import pymongo
+from pymongo.errors import BulkWriteError
 from bson.codec_options import CodecOptions
 from bson.raw_bson import RawBSONDocument
 
@@ -32,6 +33,31 @@ BATCH = 500
 RAW_BATCH = 200
 
 
+def merge(target, doc):
+	"""Two accounts of one person can get the same id once their names are replaced by the username: the second document is merged into the first (lists are united)."""
+	new = target.find_one({"_id": doc["_id"]})
+	for key, value in doc.items():
+		if key not in new:
+			new[key] = value
+		elif isinstance(value, list) and isinstance(new[key], list):
+			new[key] = new[key] + [x for x in value if x not in new[key]]
+	target.replace_one({"_id": doc["_id"]}, new)
+
+
+def insert(target, batch):
+	"""Inserts a batch; returns how many documents were merged into another one (same _id)."""
+	try:
+		target.insert_many(batch, ordered=False)
+		return 0
+	except BulkWriteError as e:
+		errors = e.details["writeErrors"]
+		if any(x["code"] != 11000 for x in errors):
+			raise
+		for x in errors:
+			merge(target, batch[x["index"]])
+		return len(errors)
+
+
 def copy_collection(source, target, pseudonyms, database, name, drop):
 	if target.estimated_document_count():
 		if not drop:
@@ -42,18 +68,18 @@ def copy_collection(source, target, pseudonyms, database, name, drop):
 	raw = database == "alparet-git" and name == "commitCode"  # the patches are not changed: copied as raw bson, without decoding
 	src = source.with_options(codec_options=CodecOptions(document_class=RawBSONDocument)) if raw else source
 	cursor = src.find({}, no_cursor_timeout=True).batch_size(RAW_BATCH if raw else BATCH)
-	batch, total = [], 0
+	batch, total, merged = [], 0, 0
 	try:
 		for doc in cursor:
 			batch.append(doc if raw else pseudonyms.apply(database, name, doc))
 			if len(batch) >= (RAW_BATCH if raw else BATCH):
-				target.insert_many(batch, ordered=False)
+				merged += insert(target, batch)
 				total += len(batch)
 				batch = []
 				if total % 100000 < BATCH:
 					print("  %s.%s: %d documents, %d s" % (database, name, total, time.time() - started), flush=True)
 		if batch:
-			target.insert_many(batch, ordered=False)
+			merged += insert(target, batch)
 			total += len(batch)
 	finally:
 		cursor.close()
@@ -62,7 +88,7 @@ def copy_collection(source, target, pseudonyms, database, name, drop):
 			continue
 		opts = {k: v for k, v in ix.items() if k not in ("v", "key", "ns")}
 		target.create_index(list(ix["key"].items()), **opts)
-	print("%s.%s: %d documents (source %d), %d indexes, %d s" % (database, name, total, source.estimated_document_count(), len(list(target.list_indexes())) - 1, time.time() - started), flush=True)
+	print("%s.%s: %d documents read, %d merged into others (same id), %d indexes, %d s" % (database, name, total, merged, len(list(target.list_indexes())) - 1, time.time() - started), flush=True)
 
 
 def main():
