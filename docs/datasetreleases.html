@@ -4,18 +4,10 @@ title: Dataset Releases
 ---
 <p>The dataset will be deposited in Zenodo as a single record that contains all the Apache projects. The record and its DOI will be listed here when it is published.</p>
 
-<h2>Version 1.0 (snapshot of November 2026)</h2>
+<h2>Version 1.0</h2>
 <p>MongoDB data in five archives, one per database (<code>alparet.archive.gz</code>, <code>alparet-jira.archive.gz</code>, <code>alparet-bugzilla.archive.gz</code>,
 <code>alparet-github.archive.gz</code> and <code>alparet-git.archive.gz</code> with the patches), made with <code>mongodump</code>, so that you download only the databases you need and restore each with <code>mongorestore</code>.
 The record also contains a short README with the restore command.</p>
-
-<h2>Personal data</h2>
-<p>People are identified by one username per person. The username is the Apache id of the person, else their GitHub login, else their Jira username, else a generated name (<code>user-</code> plus 8 hexadecimal characters of a keyed hash of the person's lowest email; the key is not published).
-Names and email addresses of persons are replaced by that username in the name and email fields, in identifiers that were emails (Jira and Bugzilla users, git author ids, GitHub noreply addresses), in every email address inside commit messages, comments and descriptions,
-in the standard commit trailers (<code>Signed-off-by</code>, <code>Co-authored-by</code>, <code>Reviewed-by</code>, ...), in lines that start with <code>Author:</code>, <code>Reviewers:</code>, <code>Reviewer:</code> or <code>From:</code>, and in the old-style credit <code>(Name via committer)</code>.
-The location, bio, company, Twitter handle and email of GitHub profiles and the maintainers' mail addresses of the project catalog are removed. Role and list addresses (<code>dev@...</code>), bot accounts, the original text of the commit patches and names inside running text are left as they are.
-Where two accounts of one person get the same username as their id, their documents are merged into one (in <code>linksAccountIdentity</code> and in Jira <code>users</code>).
-For questions regarding personal data or removal requests, please contact <a href="mailto:thdiaman@issel.auth.gr">thdiaman@issel.auth.gr</a>.</p>
 
 <p>Download link: to be added when the record is published.</p>
 
