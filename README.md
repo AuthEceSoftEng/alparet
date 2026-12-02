@@ -9,7 +9,7 @@ to the Apache projects and to each other, and resolves people across the systems
 | What | Where |
 |---|---|
 | `SCHEMA.md` | the databases, collections, fields, keys and link rules |
-| `scripts/` | the pipeline, one folder per step (`s0` to `s6`), plus `link_origin.py` (the origin of every link method), `project_matching.py` (the rules that assign trackers to projects) and `_common.py` (settings) |
+| `scripts/` | the pipeline, one folder per step (`s0` to `s6`), plus `link_origin.py` (the origin of every link method), `thin_common.py` and `_common.py` (settings) |
 | `dump/` | the publication of the data: `make_public_copy.py` and `pseudonymize.py` (a copy of the databases without names and emails of persons); the example queries (`run_examples.py`) and the patch builder (`build_commit_code.py`) |
 | `data/` | the lists of repos, Jira projects and Bugzilla products that the scripts read, and the web-site repos whose patches are left out |
 | `docs/` | the website (Jekyll, served by GitHub Pages) |
@@ -31,7 +31,7 @@ database `alparet`; every derivation is a re-runnable script; every link says by
 | 1 | `s1a` `s1b` `s1c` | list the GitHub repos of the `apache` organization (with statistics), the Jira projects and the Bugzilla products | `data/githubrepos.txt`, `jiraprojects.txt`, `bugzillaprojects.txt` |
 | 1 | `s1d` `s1e` `s1f` `s1h` `s1l` | download Jira, Bugzilla, the GitHub repos (issues, pull requests, commits, ...), the GitHub Projects boards and the profiles of the GitHub logins | `alparet-jira`, `alparet-bugzilla`, `alparet-github` |
 | 1 | `s1g` `s1i` | clone (or pull) the git history of every repo (`DATA_FOLDER_PATH` of the code downloader); create the indexes (best before the downloads) | the clones, the indexes |
-| 2 | `s2a` | assigns every Jira project, Bugzilla product and repo to an Apache project (`project_matching.py`) | `linksTrackerProject` |
+| 2 | `s2a` | assigns every Jira project, Bugzilla product and repo to an Apache project (the rules and the hand-checked tables are in the script) | `linksTrackerProject` |
 | 3 | `s3a` `s3b` | merge the history of each clone into the GitHub commits (message, parents, files); load the tags | `alparet-github`: `commits`, `tags` |
 | 3 | `s3c` `s3d` `s3e` | thin normalized documents: commits, issues (Jira, Bugzilla, GitHub), pull requests | `commits`, `issues`, `pulls` |
 | 3 | `s3f` | the patch of every commit (optional, large) | `alparet-git.commitCode` |
@@ -45,7 +45,7 @@ database `alparet`; every derivation is a re-runnable script; every link says by
 `s1f` and `s1g` default to `data/githubrepos.txt`, the public repos of the `apache` organization (written by `s1a`; one repo, renamed on GitHub from `incubator-resilientdb` to `resilientdb`, is listed under its old name, which the data uses).
 The downloaders are resumable (`lastcrawled`, `lastcrawlcomplete`; run one instance of each). The GitHub repo downloader crawls the repos that are not downloaded yet with `UPDATE_EXISTING_REPOS=false` and refreshes finished ones with `true`. Only repos with `lastcrawlcomplete` enter the core and the links.
 
-**Rerunning.** Every script can be rerun and rebuilds only its own collection (or the repos, trackers or projects given). After more GitHub data was downloaded, rerun `s3a` to `s6a` in order; after a change of a rule (`project_matching.py`, `link_origin.py`), rerun that script and the ones after it.
+**Rerunning.** Every script can be rerun and rebuilds only its own collection (or the repos, trackers or projects given). After more GitHub data was downloaded, rerun `s3a` to `s6a` in order; after a change of a rule (the rules of `s2a`, `link_origin.py`), rerun that script and the ones after it.
 `s5c` changes `identities` and `linksAccountIdentity` in place: run `s5b` again before a second `s5c`. `s5b --commits-only` only adds `person` to the commits that `s3c` built since.
 
 **Updating to a new snapshot.** `s1f` with `UPDATE_EXISTING_REPOS=true`, `s1d` with `UPDATE_EXISTING_PROJECTS=true`, `s1l` and `s1g`; optionally `s0a`; then `s2a`; `s3d jira`, `s3a --refresh`, `s3b --refresh`, `s3c`, `s3d`, `s3e`; `s3f --refresh --repo ...` for the repos whose commits changed
